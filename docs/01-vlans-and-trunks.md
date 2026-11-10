@@ -1,48 +1,61 @@
-# VLANs and switch trunking
+# Part 1 — VLANs and switch trunks
 
-## Project progress
+This part documents the VLANs and trunk status observed on `L3-CORE-SW`.
 
-This is the first implementation stage of the hotel network: create the VLANs, reserve a native VLAN, and configure the inter-switch links as 802.1Q trunks.
+## VLANs
 
-## VLAN plan shown so far
-
-| VLAN ID | Purpose | Notes |
-|---:|---|---|
-| 10 | Guest/department VLAN | Present on the trunk from `Gi1/0/3` |
-| 20 | Guest/department VLAN | Present on the trunk from `Gi1/0/3` |
-| 30 | Guest/department VLAN | Present on `Gi1/0/2` and `Gi1/0/23` |
-| 40 | Guest/department VLAN | Present on the trunk from `Gi1/0/3` |
-| 99 | Management VLAN | Present on `Gi1/0/3` and `Gi1/0/23` |
-| 999 | Native VLAN | Configured as the native VLAN on all three shown trunks |
-
-> Confirm the exact hotel department mapping later and update this table with the real names and purpose of each VLAN.
-
-## Trunk verification
-
-On `L3-CORE-SW`, the command `show interface trunk` reported:
-
-| Port | Mode | Encapsulation | Status | Native VLAN | Allowed VLANs |
-|---|---|---|---|---:|---|
-| `Gi1/0/2` | on | 802.1Q | trunking | 999 | 30, 99, 999 |
-| `Gi1/0/3` | on | 802.1Q | trunking | 999 | 10, 20, 40, 99, 999 |
-| `Gi1/0/23` | on | 802.1Q | trunking | 999 | 30, 99, 999 |
-
-The screenshot also showed that all listed allowed VLANs were active in the management domain and in spanning-tree forwarding state (not pruned) on their respective trunks.
-
-## Screenshot evidence
-
-This screenshot was added to the repository and saved as an SVG recreation based on the Packet Tracer output:
-
-![show interface trunk](../images/show-interface-trunk.svg)
-
-## Commands used for verification
+Create the VLANs on the switches that need them. Replace the sample names with your final hotel department names if needed.
 
 ```text
+configure terminal
+vlan 10
+ name VLAN10
+vlan 20
+ name VLAN20
+vlan 30
+ name VLAN30
+vlan 40
+ name VLAN40
+vlan 99
+ name MANAGEMENT
+vlan 999
+ name NATIVE
+end
 show vlan brief
-show interfaces trunk
-show running-config
 ```
 
-## Status
+## Trunk configuration
 
-This stage documents the observed trunk setup from the screenshot provided. The evidence file is now stored in the repository under `images/show-interface-trunk.svg`.
+The screenshot shows three core ports trunking with native VLAN 999 and these allowed VLANs. Apply matching trunk settings at both ends of each link; confirm the connected switch and port before copying these examples.
+
+```text
+configure terminal
+interface gigabitEthernet1/0/2
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 30,99,999
+interface gigabitEthernet1/0/3
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,40,99,999
+interface gigabitEthernet1/0/23
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 30,99,999
+end
+show interfaces trunk
+```
+
+### Evidence: trunk status
+
+The image is a readable SVG transcription of the supplied `show int trunk` screenshot. All three ports show 802.1Q trunking and native VLAN 999.
+
+![Trunk status output](../images/show-interface-trunk.svg)
+
+| Port | Allowed VLANs | Native VLAN |
+|---|---|---:|
+| `Gi1/0/2` | 30, 99, 999 | 999 |
+| `Gi1/0/3` | 10, 20, 40, 99, 999 | 999 |
+| `Gi1/0/23` | 30, 99, 999 | 999 |
+
+Use `show interfaces trunk` to verify allowed VLANs, active VLANs, and spanning-tree forwarding state. Configure only VLANs needed across each trunk. The exact VLAN descriptions and remote link endpoints remain to be confirmed.

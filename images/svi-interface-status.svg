@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="610" viewBox="0 0 1100 610" role="img" aria-labelledby="title desc">
+<title id="title">Transcribed SVI and interface status output</title><desc id="desc">SVI addresses shown on L3-CORE-SW for VLANs 10, 20, 30, 40, and 99.</desc>
+<rect width="1100" height="610" fill="#fff"/><rect x="12" y="12" width="1076" height="586" fill="#fff" stroke="#222" stroke-width="2"/>
+<g font-family="monospace" font-size="16" fill="#111" xml:space="preserve">
+<text x="28" y="42">L3-CORE-SW(config)#do show int brief</text><text x="28" y="66">                 ^</text><text x="28" y="90">% Invalid input detected at '^' marker.</text>
+<text x="28" y="126">L3-CORE-SW(config)#do show ip interface brief</text>
+<text x="28" y="154">Interface              IP-Address      OK? Method Status                  Protocol</text>
+<text x="28" y="180">GigabitEthernet1/0/1   unassigned      YES unset  down                    down</text>
+<text x="28" y="206">GigabitEthernet1/0/2   unassigned      YES unset  up                      up</text>
+<text x="28" y="232">GigabitEthernet1/0/3   unassigned      YES unset  up                      up</text>
+<text x="28" y="258">GigabitEthernet1/0/4   unassigned      YES unset  down                    down</text>
+<text x="28" y="284">GigabitEthernet1/0/23  unassigned      YES unset  up                      up</text>
+<text x="28" y="320">... other physical interfaces shown mostly down/down ...</text>
+<text x="28" y="356">Vlan1                  unassigned      YES unset  administratively down   down</text>
+<text x="28" y="382">Vlan10                 192.168.10.1    YES manual up                      up</text>
+<text x="28" y="408">Vlan20                 192.168.20.1    YES manual up                      up</text>
+<text x="28" y="434">Vlan30                 192.168.30.1    YES manual up                      up</text>
+<text x="28" y="460">Vlan40                 192.168.40.1    YES manual up                      up</text>
+<text x="28" y="486">Vlan99                 192.168.99.1    YES manual up                      up</text>
+<text x="28" y="544">L3-CORE-SW(config)#</text>
+</g></svg>

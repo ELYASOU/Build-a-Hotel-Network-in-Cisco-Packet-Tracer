@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" viewBox="0 0 1100 700" role="img" aria-labelledby="title desc">
+<title id="title">Visible spanning-tree root output transcription</title><desc id="desc">Output indicates the core switch is root for VLANs 10 and 20 and the visible beginning of VLAN 30.</desc>
+<rect width="1100" height="700" fill="#fff"/><rect x="12" y="12" width="1076" height="676" fill="#fff" stroke="#222" stroke-width="2"/>
+<g font-family="monospace" font-size="16" fill="#111" xml:space="preserve">
+<text x="28" y="42">VLAN0010</text><text x="48" y="68">Spanning tree enabled protocol rstp</text><text x="48" y="94">  Root ID    Priority 24586</text><text x="48" y="120">             Address  00D0.FF6B.C24B</text><text x="48" y="146">             This bridge is the root</text>
+<text x="28" y="184">Interface        Role Sts Cost    Prio.Nbr Type</text><text x="28" y="210">Gi1/0/2          Desg FWD 4       128.2    P2p</text><text x="28" y="236">Gi1/0/3          Desg FWD 19      128.3    P2p</text><text x="28" y="262">Gi1/0/23         Desg FWD 4       128.23   P2p</text>
+<text x="28" y="310">VLAN0020</text><text x="48" y="336">Spanning tree enabled protocol rstp</text><text x="48" y="362">  Root ID    Priority 24596</text><text x="48" y="388">             Address  00D0.FF6B.C24B</text><text x="48" y="414">             This bridge is the root</text>
+<text x="28" y="452">Interface        Role Sts Cost    Prio.Nbr Type</text><text x="28" y="478">Gi1/0/2          Desg FWD 4       128.2    P2p</text><text x="28" y="504">Gi1/0/3          Desg FWD 19      128.3    P2p</text><text x="28" y="530">Gi1/0/23         Desg FWD 4       128.23   P2p</text>
+<text x="28" y="582">VLAN0030 ... visible output shows Root ID address 00D0.FF6B.C24B</text><text x="28" y="608">and the line “This bridge is the root”. Remaining VLAN output not shown.</text>
+</g></svg>

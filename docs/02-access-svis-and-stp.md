@@ -1,79 +1,93 @@
-# Access ports, SVIs, inter-VLAN routing, and STP root
+# Part 2 — Access ports, SVIs, inter-VLAN routing, and STP
 
-## Access switch ports
+Each part below has its configuration commands followed by the corresponding evidence image or verification notes.
 
-The access ports on the four access switches are configured as access ports and assigned to the appropriate VLAN. Use the actual VLAN ID and interface for each hotel endpoint; these mappings are not visible in the screenshots yet.
+## A. Configure access ports on the four access switches
 
-Example IOS configuration:
+Assign each endpoint-facing access port to its intended VLAN. The screenshots do not identify the exact port-to-department mapping, so replace the example interface and VLAN ID with the actual values. Use a VLAN ID (not the descriptive VLAN name) in the usual `switchport access vlan` command.
 
 ```text
-interface <interface-id>
+configure terminal
+interface <access-port>
  switchport mode access
  switchport access vlan <vlan-id>
+end
+show vlan brief
 ```
 
-Ensure the VLAN exists on the switch before assigning it. Uplinks between switches should remain trunks, not access ports.
+Repeat on the access switches for each required access port. Do not configure switch-to-switch uplinks as access ports; those links should use the trunk settings from Part 1.
 
-## Layer 3 routing and SVI addresses
+### Evidence: access-switch topology
 
-On `L3-CORE-SW`, `ip routing` enables Layer 3 routing. The `show ip interface brief` output shows these SVIs as up/up. The subnet mask provided for the VLANs is `255.255.255.0` (`/24`).
+This diagram is a simplified recreation of the visible topology screenshot. It identifies the core and the two access switches visible in that capture; it does not represent every device or all four access switches.
 
-| VLAN | SVI gateway | Subnet | Usable host range | Broadcast |
-|---:|---|---|---|---|
-| 10 | `192.168.10.1/24` | `192.168.10.0/24` | `192.168.10.1`–`192.168.10.254` | `192.168.10.255` |
-| 20 | `192.168.20.1/24` | `192.168.20.0/24` | `192.168.20.1`–`192.168.20.254` | `192.168.20.255` |
-| 30 | `192.168.30.1/24` | `192.168.30.0/24` | `192.168.30.1`–`192.168.30.254` | `192.168.30.255` |
-| 40 | `192.168.40.1/24` | `192.168.40.0/24` | `192.168.40.1`–`192.168.40.254` | `192.168.40.255` |
-| 99 | `192.168.99.1/24` | `192.168.99.0/24` | `192.168.99.1`–`192.168.99.254` | `192.168.99.255` |
+![Visible core and access switches](../images/hotel-switch-topology.svg)
 
-The observed SVI addresses are `192.168.10.1`, `192.168.20.1`, `192.168.30.1`, `192.168.40.1`, and `192.168.99.1`; each is shown up/up in the screenshot. The `/24` mask was supplied afterward and is documented here.
+## B. Enable Layer 3 routing and configure SVI gateways
 
-Example core configuration:
+The `show ip interface brief` screenshot shows SVIs 10, 20, 30, 40, and 99 up/up. You provided the `/24` mask (`255.255.255.0`). Configure the core as follows:
 
 ```text
+configure terminal
 ip routing
 interface vlan 10
  ip address 192.168.10.1 255.255.255.0
  no shutdown
-```
-
-Repeat for VLANs 20, 30, 40, and 99 using their corresponding gateway addresses. An SVI generally comes up only when the VLAN exists and has at least one active Layer 2 port in that VLAN (or another qualifying active port/trunk).
-
-## STP root primary
-
-The core was configured to be the primary spanning-tree root for these VLANs:
-
-```text
-spanning-tree vlan 10,20,30,40,99,999 root primary
-```
-
-The provided `show spanning-tree` output confirms that `L3-CORE-SW` is the root for VLANs 10 and 20, and the visible portion also shows VLAN 30. The command includes VLANs 40, 99, and 999; their corresponding output is not visible in the supplied capture, so verify them on the switch.
-
-## Verification
-
-From configuration mode, use `do` to run show commands without leaving configuration mode. The screenshot shows `do show int brief` was rejected; the successful command was:
-
-```text
-do show ip interface brief
-```
-
-Other useful checks:
-
-```text
+interface vlan 20
+ ip address 192.168.20.1 255.255.255.0
+ no shutdown
+interface vlan 30
+ ip address 192.168.30.1 255.255.255.0
+ no shutdown
+interface vlan 40
+ ip address 192.168.40.1 255.255.255.0
+ no shutdown
+interface vlan 99
+ ip address 192.168.99.1 255.255.255.0
+ no shutdown
+end
+show ip interface brief
 show ip route
-show spanning-tree vlan 10,20,30,40,99,999
-show vlan brief
-show interfaces trunk
 ```
 
-Confirm the root bridge for every intended VLAN and ensure all access ports are assigned to the intended VLAN. The topology image below is a simplified recreation of the supplied screenshot, not the original Packet Tracer file.
+### Evidence: SVI addresses and interface states
 
-![Core and access-switch topology (recreated)](../images/hotel-switch-topology.svg)
+The screenshot shows the five gateway addresses below as up/up. VLAN 1 is unassigned and administratively down/down. The image is a readable transcription of the supplied output, not the original screenshot file.
 
-## Evidence images
+![SVI address and interface status output](../images/svi-interface-status.svg)
 
-- [SVI and interface status output (recreated)](../images/svi-interface-status.svg)
-- [Spanning-tree output (recreated from the visible portion)](../images/stp-root-output.svg)
-- [Simplified switch topology (recreated)](../images/hotel-switch-topology.svg)
+| VLAN | Gateway | Subnet |
+|---:|---|---|
+| 10 | `192.168.10.1` | `192.168.10.0/24` |
+| 20 | `192.168.20.1` | `192.168.20.0/24` |
+| 30 | `192.168.30.1` | `192.168.30.0/24` |
+| 40 | `192.168.40.1` | `192.168.40.0/24` |
+| 99 | `192.168.99.1` | `192.168.99.0/24` |
 
-These SVGs are text/diagram recreations from the user-provided screenshots, not the original screenshot files. Add the original screenshots and `.pkt` file when available.
+A VLAN SVI typically becomes operational when its VLAN exists and has an active Layer 2 port (including a trunk carrying that VLAN). Confirm this in Packet Tracer if an SVI remains down.
+
+## C. Make `L3-CORE-SW` the STP root
+
+The command you used sets the core switch as primary root for the listed VLANs:
+
+```text
+configure terminal
+spanning-tree vlan 10,20,30,40,99,999 root primary
+end
+show spanning-tree vlan 10
+show spanning-tree vlan 20
+show spanning-tree vlan 30
+show spanning-tree vlan 40
+show spanning-tree vlan 99
+show spanning-tree vlan 999
+```
+
+### Evidence: spanning-tree output
+
+The supplied screenshot visibly confirms `L3-CORE-SW` is root for VLANs 10 and 20, and the visible portion begins VLAN 30 and shows the same root address. It does not show the complete output for VLANs 30, 40, 99, or 999, so run the verification commands above to confirm every VLAN.
+
+![Visible spanning-tree root output](../images/stp-root-output.svg)
+
+## Command-line note
+
+The screenshot shows `do show int brief` returned an invalid-input error. The successful command shown was `do show ip interface brief` (when remaining in configuration mode), or exit to privileged EXEC mode and run `show ip interface brief`.
