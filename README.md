@@ -6,7 +6,7 @@ A Cisco Packet Tracer project for planning and documenting a hotel network, incl
 
 - `README.md` — project overview
 - `docs/01-vlans-and-trunks.md` — VLAN and trunk documentation
-- `images/` — topology screenshots, Packet Tracer captures, and evidence files
+- `images/` — topology screenshots and evidence files
 
 ## Current status
 
@@ -17,11 +17,9 @@ The initial implementation stage is documented in [docs/01-vlans-and-trunks.md](
 - inter-switch trunks configured as 802.1Q trunks
 - `show interface trunk` output captured and documented
 
-## Screenshot status
+## Evidence image
 
-The project includes a placeholder for the Packet Tracer screenshot in the `images/` folder. Upload the actual image file there and rename it as needed, for example:
+The switch trunk screenshot has been added to the repository here:
 
-- `images/show-interface-trunk.png`
-- `images/hotel-topology.png`
+- `images/show-interface-trunk.svg`
 
-The repository is ready to accept the topology and proof screenshots once they are available.

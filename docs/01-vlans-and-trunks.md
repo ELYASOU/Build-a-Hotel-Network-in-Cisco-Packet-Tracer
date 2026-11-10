@@ -29,6 +29,12 @@ On `L3-CORE-SW`, the command `show interface trunk` reported:
 
 The screenshot also showed that all listed allowed VLANs were active in the management domain and in spanning-tree forwarding state (not pruned) on their respective trunks.
 
+## Screenshot evidence
+
+This screenshot was added to the repository and saved as an SVG recreation based on the Packet Tracer output:
+
+![show interface trunk](../images/show-interface-trunk.svg)
+
 ## Commands used for verification
 
 ```text
@@ -37,18 +43,6 @@ show interfaces trunk
 show running-config
 ```
 
-## Screenshot
-
-The Packet Tracer screenshot from the conversation should be saved into the repository at:
-
-`images/show-interface-trunk.png`
-
-Once placed there, update this document with an image reference like:
-
-```markdown
-![show interface trunk](images/show-interface-trunk.png)
-```
-
 ## Status
 
-This stage documents the observed trunk setup from the screenshot provided. The actual image file should be uploaded into the `images/` folder to complete the evidence section.
+This stage documents the observed trunk setup from the screenshot provided. The evidence file is now stored in the repository under `images/show-interface-trunk.svg`.

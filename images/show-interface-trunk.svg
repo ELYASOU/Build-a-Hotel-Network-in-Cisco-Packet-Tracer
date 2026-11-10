@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560">
+  <rect width="100%" height="100%" fill="#f6f6f6"/>
+  <rect x="15" y="15" width="870" height="530" fill="#f8f8f8" stroke="#000" stroke-width="2"/>
+
+  <g font-family="Courier New, monospace" font-size="26" fill="#000">
+    <text x="20" y="48">L3-CORE-SW#show int trunk</text>
+
+    <text x="20" y="90">Port</text>
+    <text x="200" y="90">Mode</text>
+    <text x="350" y="90">Encapsulation</text>
+    <text x="560" y="90">Status</text>
+    <text x="760" y="90">Native vlan</text>
+
+    <text x="20" y="130">Gig1/0/2</text>
+    <text x="200" y="130">on</text>
+    <text x="350" y="130">802.1q</text>
+    <text x="560" y="130">trunking</text>
+    <text x="760" y="130">999</text>
+
+    <text x="20" y="170">Gig1/0/3</text>
+    <text x="200" y="170">on</text>
+    <text x="350" y="170">802.1q</text>
+    <text x="560" y="170">trunking</text>
+    <text x="760" y="170">999</text>
+
+    <text x="20" y="210">Gig1/0/23</text>
+    <text x="200" y="210">on</text>
+    <text x="350" y="210">802.1q</text>
+    <text x="560" y="210">trunking</text>
+    <text x="760" y="210">999</text>
+
+    <text x="20" y="260">Port</text>
+    <text x="310" y="260">Vlans allowed on trunk</text>
+
+    <text x="20" y="300">Gig1/0/2</text>
+    <text x="310" y="300">30,99,999</text>
+
+    <text x="20" y="340">Gig1/0/3</text>
+    <text x="310" y="340">10,20,40,99,999</text>
+
+    <text x="20" y="380">Gig1/0/23</text>
+    <text x="310" y="380">30,99,999</text>
+
+    <text x="20" y="430">Port</text>
+    <text x="310" y="430">Vlans allowed and active in management domain</text>
+
+    <text x="20" y="470">Gig1/0/2</text>
+    <text x="310" y="470">30,99,999</text>
+
+    <text x="20" y="510">Gig1/0/3</text>
+    <text x="310" y="510">10,20,40,99,999</text>
+
+    <text x="20" y="550">Gig1/0/23</text>
+    <text x="310" y="550">30,99,999</text>
+
+    <text x="20" y="590">Port</text>
+    <text x="310" y="590">Vlans in spanning tree forwarding state and not pruned</text>
+
+    <text x="20" y="630">Gig1/0/2</text>
+    <text x="310" y="630">30,99,999</text>
+
+    <text x="20" y="670">Gig1/0/3</text>
+    <text x="310" y="670">10,20,40,99,999</text>
+
+    <text x="20" y="710">Gig1/0/23</text>
+    <text x="310" y="710">30,99,999</text>
+
+    <text x="20" y="770">L3-CORE-SW#</text>
+  </g>
+</svg>
