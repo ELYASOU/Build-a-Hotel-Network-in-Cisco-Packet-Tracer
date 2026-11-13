@@ -1,10 +1,15 @@
 # Evidence image files
 
-The SVG files in this folder are readable transcriptions or simplified recreations based on the images shared in the conversation. They are not the original screenshot files.
+These SVGs are text transcriptions or simplified diagrams based on the Packet Tracer screenshots shared in the project conversation; they are not the original screenshots.
 
-- `show-interface-trunk.svg` — trunk output, linked from Part 1
-- `hotel-switch-topology.svg` — visible core/access topology, linked from Part 2A
-- `svi-interface-status.svg` — SVI status output, linked from Part 2B
-- `stp-root-output.svg` — visible spanning-tree output, linked from Part 2C
+- `show-interface-trunk.svg` — trunk command output
+- `svi-interface-status.svg` — SVI address/state output
+- `stp-root-output.svg` — visible STP root output
+- `hotel-switch-topology.svg` — simplified earlier topology recreation
+- `dhcp-pool-config.svg` — DHCP pool CLI transcription
+- `dhcp-client-lease.svg` — successful client DHCP lease
+- `server-static-ip.svg` — server static IPv4 settings
+- `server-http-https.svg` — HTTP and HTTPS service toggles
+- `hotel-network-topology.svg` — simplified topology from the latest screenshot
 
-Each project part places its image immediately after the associated configuration/verification commands. Upload original screenshots or export them from Packet Tracer to replace these transcriptions if you want the exact captures displayed.
+Each project part links to its evidence image after the related commands or configuration notes. Add the original screenshots or export them from Packet Tracer if exact captures are needed.

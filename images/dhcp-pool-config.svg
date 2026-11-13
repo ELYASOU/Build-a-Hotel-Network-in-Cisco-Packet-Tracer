@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc"><title id="title">Transcription of hotel network DHCP configuration</title><desc id="desc">CLI transcription showing DHCP exclusions and three pool configurations for front desk, manager office, and guest Wi-Fi.</desc><rect width="1200" height="760" fill="#fff"/><rect x="12" y="12" width="1176" height="736" fill="#fff" stroke="#222" stroke-width="2"/><g font-family="monospace" font-size="17" fill="#111" xml:space="preserve">
+<text x="28" y="46">L3-CORE-SW(config)#ip dhcp excluded-address 192.168.10.1</text>
+<text x="28" y="78">L3-CORE-SW(config)#ip dhcp excluded-address 192.168.20.1</text>
+<text x="28" y="110">L3-CORE-SW(config)#ip dhcp excluded-address 192.168.30.1 192.168.30.20</text>
+<text x="28" y="154">L3-CORE-SW(config)#ip dhcp pool FRONT_DESK</text>
+<text x="28" y="186">L3-CORE-SW(dhcp-config)#network 192.168.10.0 255.255.255.0</text>
+<text x="28" y="218">L3-CORE-SW(dhcp-config)#default-router 192.168.10.1</text>
+<text x="28" y="250">L3-CORE-SW(dhcp-config)#dns-server 192.51.100.2</text>
+<text x="28" y="282">L3-CORE-SW(dhcp-config)#domain-name hotel.local</text>
+<text x="28" y="326">L3-CORE-SW(config)#ip dhcp pool MANAGER_OFFICE</text>
+<text x="28" y="358">L3-CORE-SW(dhcp-config)#network 192.168.20.0 255.255.255.0</text>
+<text x="28" y="390">L3-CORE-SW(dhcp-config)#default-router 192.168.20.1</text>
+<text x="28" y="422">L3-CORE-SW(dhcp-config)#dns-server 192.51.100.2</text>
+<text x="28" y="454">L3-CORE-SW(dhcp-config)#domain-name hotel.local</text>
+<text x="28" y="498">L3-CORE-SW(config)#ip dhcp pool GUEST_WIFI</text>
+<text x="28" y="530">L3-CORE-SW(dhcp-config)#network 192.168.30.0 255.255.255.0</text>
+<text x="28" y="562">L3-CORE-SW(dhcp-config)#default-router 192.168.30.1</text>
+<text x="28" y="594">L3-CORE-SW(dhcp-config)#dns-server 192.51.100.2</text>
+<text x="28" y="626">L3-CORE-SW(dhcp-config)#domain-name hotel.local</text>
+<text x="28" y="682">Note: transcription cleaned up from the supplied CLI screenshot.</text>
+</g></svg>
