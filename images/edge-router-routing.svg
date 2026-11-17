@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc"><title id="title">Transcription of edge-router ACL and NAT setup</title><desc id="desc">Standard ACL permits hotel internal networks and NAT overload is assigned to external interface.</desc><rect width="1200" height="760" fill="#fff"/><rect x="12" y="12" width="1176" height="736" fill="#fff" stroke="#222" stroke-width="2"/><g font-family="monospace" font-size="18" fill="#111" xml:space="preserve">
+<text x="28" y="52">EDGE-R1(config)#ip access-list standard NAT</text>
+<text x="28" y="92">EDGE-R1(config-std-nacl)#permit 192.168.10.0 0.0.0.255</text>
+<text x="28" y="132">EDGE-R1(config-std-nacl)#permit 192.168.20.0 0.0.0.255</text>
+<text x="28" y="172">EDGE-R1(config-std-nacl)#permit 192.168.30.0 0.0.0.255</text>
+<text x="28" y="212">EDGE-R1(config-std-nacl)#permit 192.168.40.0 0.0.0.255</text>
+<text x="28" y="252">EDGE-R1(config-std-nacl)#permit 192.168.99.0 0.0.0.255</text>
+<text x="28" y="292">EDGE-R1(config-std-nacl)#exit</text>
+<text x="28" y="342">EDGE-R1(config)#ip nat inside source list NAT interface gigabitEthernet0/0 overload</text>
+<text x="28" y="382">EDGE-R1(config)#interface gigabitEthernet0/1</text>
+<text x="28" y="422">EDGE-R1(config-if)#ip nat inside</text>
+<text x="28" y="462">EDGE-R1(config)#interface gigabitEthernet0/0</text>
+<text x="28" y="502">EDGE-R1(config-if)#ip nat outside</text>
+<text x="28" y="542">EDGE-R1(config-if)#exit</text>
+<text x="28" y="600">Verification:</text>
+<text x="28" y="640">show ip nat translations</text><text x="28" y="680">show ip nat statistics</text>
+</g></svg>

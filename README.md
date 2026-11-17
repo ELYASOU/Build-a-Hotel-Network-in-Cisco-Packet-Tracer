@@ -1,25 +1,35 @@
 # Build a Hotel Network in Cisco Packet Tracer
 
-Project notes and evidence for building a hotel network in Cisco Packet Tracer. Each implementation part includes its commands/configuration followed by related evidence.
+Project notes and evidence for a hotel network implementation in Cisco Packet Tracer.
 
 ## Project parts
 
-1. [Create VLANs and configure trunks](docs/01-vlans-and-trunks.md)
-2. [Configure access ports, SVIs, inter-VLAN routing, and STP root](docs/02-access-svis-and-stp.md)
-3. [Configure DHCP, test client addressing, and configure the server](docs/03-dhcp-and-server.md)
+1. [VLANs and switch trunks](docs/01-vlans-and-trunks.md)
+2. [Access ports, SVIs, inter-VLAN routing, and STP](docs/02-access-svis-and-stp.md)
+3. [DHCP, client testing, and server setup](docs/03-dhcp-and-server.md)
+4. [External routing and DNS](docs/04-routing-and-dns.md)
 
 ## Addressing summary
 
-| VLAN | Purpose shown | Network | Gateway | Mask |
-|---:|---|---|---|---|
-| 10 | Reception area | `192.168.10.0/24` | `192.168.10.1` | `255.255.255.0` |
-| 20 | Manager office | `192.168.20.0/24` | `192.168.20.1` | `255.255.255.0` |
-| 30 | Guest Wi-Fi | `192.168.30.0/24` | `192.168.30.1` | `255.255.255.0` |
-| 40 | Server network | `192.168.40.0/24` | `192.168.40.1` | `255.255.255.0` |
-| 99 | Management | `192.168.99.0/24` | `192.168.99.1` | `255.255.255.0` |
+| Network | Gateway | Mask |
+|---|---|---|
+| `192.168.10.0/24` | `192.168.10.1` | `255.255.255.0` |
+| `192.168.20.0/24` | `192.168.20.1` | `255.255.255.0` |
+| `192.168.30.0/24` | `192.168.30.1` | `255.255.255.0` |
+| `192.168.40.0/24` | `192.168.40.1` | `255.255.255.0` |
+| `192.168.99.0/24` | `192.168.99.1` | `255.255.255.0` |
 
-VLAN 999 is the native VLAN shown on the core trunks; no SVI/IP address for VLAN 999 was shown. DHCP pools are configured on `L3-CORE-SW`; the server is statically addressed as `192.168.40.10/24` in the latest evidence.
+External/edge addressing visible in the latest screenshots:
+
+| Interface or host | Address | Mask |
+|---|---|---|
+| `EDGE-R1 Gig0/0` | `203.0.113.2` | `255.255.255.252` |
+| `EDGE-R1` route to DNS/DNS server network | `192.51.100.0/24` | `255.255.255.0` |
+| DNS server | `192.51.100.2` | `255.255.255.0` |
+| Hotel website DNS name | `www.hoteltest.com` | A record → `198.51.100.2` |
+
+> Documentation reservations and external addresses in the `203.0.113.0/24` and `198.51.100.0/24` ranges are used here exactly as shown in Packet Tracer evidence. In public real-world plans, use assigned addressing; these documentation prefixes are reserved for examples.
 
 ## Evidence note
 
-Files in `images/` are readable SVG transcriptions or simplified recreations based on screenshots shared in the conversation, not the original screenshot files. The editable Packet Tracer `.pkt` file has not yet been added.
+The files in `images/` are text recreations or simplified diagrams based on the screenshots supplied in the project conversation. They are not original binary PNG/JPG exports.
