@@ -1,10 +1,19 @@
-# Evidence image files
+# Project evidence images
 
-The SVG files are text transcriptions or simplified recreations based on the screenshots supplied for this project. They are not the original binary screenshot exports.
+This folder contains supporting SVG diagrams and the original visual evidence supplied for the final configuration stages.
 
-- `core-edge-routing.svg` — core and edge router routing commands
-- `edge-router-routing.svg` — static routes, ACL, and NAT configuration
-- `dns-a-record.svg` — DNS A-record entry
-- `hotel-network-topology.svg` — simplified latest topology
+## Evidence screenshots
 
-Exact original PNG/JPG photos remain to be uploaded if the repository should contain pixel-perfect copies of the screenshots.
+| File | Description |
+|---|---|
+| `evidence/hotel-network-topology.webp` | Overall Packet Tracer hotel network topology. |
+| `evidence/guest-acl.png` | Extended `GUEST-IN` ACL configuration on the Layer 3 core switch. |
+| `evidence/guest-wireless.webp` | `Hotel-Guest` access-point settings (WPA2 passphrase redacted). |
+| `evidence/switch-port-security.png` | Sticky MAC port-security configuration on SW-A. |
+| `evidence/ssh-management.png` | SSH account, RSA key, management ACL, and VTY setup (user secret redacted). |
+
+The two credential-bearing screenshots have been masked before upload. The remaining screenshots are stored as WebP to reduce repository size while keeping the configuration text readable.
+
+## Supporting SVG diagrams
+
+The SVG files in this directory are simplified diagrams or readable transcriptions of earlier project evidence. Use the new files under `evidence/` when you need the original-style screenshot evidence for the final configuration stages.
