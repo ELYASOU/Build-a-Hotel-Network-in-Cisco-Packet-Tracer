@@ -5,6 +5,8 @@ A small enterprise-style hotel network built in **Cisco Packet Tracer**. The pro
 ## Network topology
 
 ![Hotel network topology](images/evidence/hotel-network-topology.webp)
+![Uploading Pasted image.png…]()
+
 
 The diagram shows the reception area, manager office, guest floors, server network, access switches, Layer 3 core, and the upstream router path. The management VLAN is documented in the addressing plan even though it is not labelled in this topology view.
 
