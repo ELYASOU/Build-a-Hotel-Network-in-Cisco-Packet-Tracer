@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-labelledby="title desc"><title id="title">Transcription of switch port security commands</title><desc id="desc">SW-A interface ranges Fa0/2-3 and Fa0/6-7 use port security, maximum one, sticky MAC learning and restrict violations.</desc><rect width="1200" height="850" fill="#fff"/><rect x="12" y="12" width="1176" height="826" fill="#fff" stroke="#222" stroke-width="2"/><g font-family="monospace" font-size="18" fill="#111" xml:space="preserve">
+<text x="28" y="50">SW-A(config)#interface range fastEthernet0/2-3</text>
+<text x="28" y="90">SW-A(config-if-range)#switchport port-security</text>
+<text x="28" y="130">SW-A(config-if-range)#switchport port-security maximum 1</text>
+<text x="28" y="170">SW-A(config-if-range)#switchport port-security mac-address sticky</text>
+<text x="28" y="210">SW-A(config-if-range)#switchport port-security violation restrict</text>
+<text x="28" y="260">SW-A(config-if-range)#interface range fastEthernet0/6-7</text>
+<text x="28" y="300">SW-A(config-if-range)#switchport port-security</text>
+<text x="28" y="340">SW-A(config-if-range)#switchport port-security maximum 1</text>
+<text x="28" y="380">SW-A(config-if-range)#switchport port-security mac-address sticky</text>
+<text x="28" y="420">SW-A(config-if-range)#switchport port-security violation restrict</text>
+<text x="28" y="490">Visible config: one secure MAC per port, sticky learning, restrict action.</text>
+<text x="28" y="550">Use only on endpoint-facing access ports, never trunks/uplinks.</text>
+</g></svg>

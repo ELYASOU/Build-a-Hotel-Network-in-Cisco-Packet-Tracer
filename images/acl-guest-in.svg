@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc"><title id="title">Transcription of GUEST-IN extended ACL</title><desc id="desc">Cleaned transcription of ACL commands visible on the core switch screenshot.</desc><rect width="1200" height="760" fill="#fff"/><rect x="12" y="12" width="1176" height="736" fill="#fff" stroke="#222" stroke-width="2"/><g font-family="monospace" font-size="18" fill="#111" xml:space="preserve">
+<text x="28" y="48">L3-CORE-SW(config)#ip access-list extended GUEST-IN</text>
+<text x="28" y="86">L3-CORE-SW(config-ext-nacl)#remark ALLOW DHCP</text>
+<text x="28" y="124">L3-CORE-SW(config-ext-nacl)#permit udp any eq bootpc any eq bootps</text>
+<text x="28" y="162">L3-CORE-SW(config-ext-nacl)#remark BLOCK FORNET DESK</text>
+<text x="28" y="200">L3-CORE-SW(config-ext-nacl)#deny ip any 192.168.10.0 0.0.0.255</text>
+<text x="28" y="238">L3-CORE-SW(config-ext-nacl)#remark BLOCK MANAGEMENT</text>
+<text x="28" y="276">L3-CORE-SW(config-ext-nacl)#deny ip any 192.168.20.0 0.0.0.255</text>
+<text x="28" y="314">L3-CORE-SW(config-ext-nacl)#remark BLOCK HOTEL SERVICES</text>
+<text x="28" y="352">L3-CORE-SW(config-ext-nacl)#deny ip any 192.168.99.0 0.0.0.255</text>
+<text x="28" y="390">L3-CORE-SW(config-ext-nacl)#deny ip any 192.168.40.0 0.0.0.255</text>
+<text x="28" y="428">L3-CORE-SW(config-ext-nacl)#remark BLOCK NETWORK MANAGEMENT</text>
+<text x="28" y="466">L3-CORE-SW(config-ext-nacl)#deny ip any 192.168.99.0 0.0.0.255</text>
+<text x="28" y="504">L3-CORE-SW(config-ext-nacl)#remark BLOCK CORE-EDGE TRANSIT</text>
+<text x="28" y="542">L3-CORE-SW(config-ext-nacl)#deny ip any 10.0.0.0 0.0.0.3</text>
+<text x="28" y="580">L3-CORE-SW(config-ext-nacl)#remark ALLOW INTERNET</text>
+<text x="28" y="618">L3-CORE-SW(config-ext-nacl)#permit ip any any</text>
+<text x="28" y="682">Transcription from user screenshot; ACL application point not shown.</text>
+</g></svg>
