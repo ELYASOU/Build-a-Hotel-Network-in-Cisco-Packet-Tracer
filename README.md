@@ -7,6 +7,8 @@ A documented Packet Tracer hotel network project covering VLAN segmentation, swi
 The network design is complete in Packet Tracer according to the project screenshots. The editable `.pkt` file and original screenshot files are not included yet; add them to `packet-tracer/` and `images/original/` when available. The SVG evidence under `images/` is a text-based recreation/transcription, not the original screenshot.
 
 ## Project parts
+<img width="1742" height="870" alt="image" src="https://github.com/user-attachments/assets/0f15c2e0-1e63-44e7-809a-960165211ace" />
+
 
 | Part | Contents |
 |---|---|
