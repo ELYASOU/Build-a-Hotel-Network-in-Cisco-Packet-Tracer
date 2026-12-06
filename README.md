@@ -4,11 +4,9 @@ A documented Packet Tracer hotel network project covering VLAN segmentation, swi
 
 ## Project status
 
-The network design is complete in Packet Tracer according to the project screenshots. The editable `.pkt` file and original screenshot files are not included yet; add them to `packet-tracer/` and `images/original/` when available. The SVG evidence under `images/` is a text-based recreation/transcription, not the original screenshot.
+The network design is complete in Packet Tracer according to the project screenshots. The editable `.pkt` file and original screenshot files are not included yet; see [packet-tracer/](packet-tracer/README.md) for where to upload the project file. The SVG evidence under `images/` is a text-based recreation/transcription, not the original screenshot.
 
 ## Project parts
-<img width="1742" height="870" alt="image" src="https://github.com/user-attachments/assets/0f15c2e0-1e63-44e7-809a-960165211ace" />
-
 
 | Part | Contents |
 |---|---|
@@ -38,13 +36,17 @@ The network design is complete in Packet Tracer according to the project screens
 - DNS: `www.hoteltest.com` A record shown as `198.51.100.2`; DNS server shown as `192.51.100.2`.
 - ACL, port-security, and SSH details are documented in Part 05. Confirm ACL attachment/direction and SSH credentials against the `.pkt` configuration before relying on them.
 
+## Download the Packet Tracer project
+
+The `.pkt` file has not been uploaded yet. Once uploaded, its download instructions and file link will appear in [packet-tracer/README.md](packet-tracer/README.md). To let everyone download it, this repository must be public; it is currently private.
+
 ## Repository layout
 
 ```text
 docs/                 Implementation notes, commands, and verification
 images/               SVG evidence recreations and image index
 configs/              Sanitized device configuration exports (add when ready)
-packet-tracer/        Editable Packet Tracer .pkt file (add when ready)
+packet-tracer/        Packet Tracer project download location
 ```
 
 ## Verification checklist
